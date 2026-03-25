@@ -92,7 +92,7 @@ Zamiast ręcznego modyfikowania instrukcji, system wykorzystuje automatyczną op
 ## ⚙️ Instalacja i Uruchomienie
 1.  **Klonowanie repozytorium:**
     ```bash
-    git clone <url-repozytorium>
+    git clone https://github.com/Tragheit/DSPY-Test-Case-Generator
     cd arisa-inteligentne-systemy-i-aplikacje-ai
     ```
 2.  **Instalacja zależności:**
