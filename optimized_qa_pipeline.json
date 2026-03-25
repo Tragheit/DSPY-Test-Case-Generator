@@ -1,0 +1,164 @@
+{
+  "designer.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "user_story": "Jako użytkownik chcę się zalogować podając błędne hasło, aby zobaczyć komunikat o błędzie.",
+        "reasoning": "Podczas testowania logowania warto sprawdzić, czy system obsługuje sytuację podania błędnego hasła poprzez wyświetlenie odpowiedniego komunikatu błędu.",
+        "test_cases": "1. Podanie poprawnego loginu i błędnego hasła - oczekiwany komunikat: \"Błędne hasło\"\n2. Podanie błędnego loginu i błędnego hasła - oczekiwany komunikat: \"Błędny login lub hasło\"\n3. Podanie pustego pola hasła - oczekiwany komunikat: \"Pole hasła jest wymagane\""
+      },
+      {
+        "user_story": "Jako użytkownik chcę zresetować hasło, jeśli go zapomniałem.",
+        "java_code": "public void testPasswordReset() { loginPage.navigateTo(); page.click('#forgot-pass'); page.fill('#email', 'u@b.pl'); page.click('#reset-btn'); }",
+        "required_keywords": [
+          "@Test",
+          "navigateTo",
+          "click",
+          "fill"
+        ]
+      },
+      {
+        "user_story": "Jako admin chcę zablokować konto użytkownika po 3 błędnych próbach logowania.",
+        "java_code": "public void testAccountLockout() { for(int i=0; i<3; i++) { loginPage.fillCredentials('u@b.pl', 'x'); loginPage.clickLoginButton(); } Assert.assertTrue(loginPage.getErrorMessage().contains('blocked')); }",
+        "required_keywords": [
+          "@Test",
+          "fillCredentials",
+          "clickLoginButton",
+          "blocked"
+        ]
+      }
+    ],
+    "signature": {
+      "instructions": "Przeanalizuj wymagania biznesowe i wygeneruj listę przypadków testowych. Uwzględnij ścieżki pozytywne oraz negatywne/brzegowe.",
+      "fields": [
+        {
+          "prefix": "User Story:",
+          "description": "Treść wymagania biznesowego oraz kryteria akceptacji z Jiry"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Test Cases:",
+          "description": "Punktowa lista scenariuszy testowych (happy path + edge cases)"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "translator.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "test_cases": "1. Podanie poprawnego loginu i błędnego hasła - oczekiwany komunikat: \"Błędne hasło\"\n2. Podanie błędnego loginu i błędnego hasła - oczekiwany komunikat: \"Błędny login lub hasło\"\n3. Podanie pustego pola hasła - oczekiwany komunikat: \"Pole hasła jest wymagane\"",
+        "reasoning": "Przypadki testowe zostaną przetransformowane na scenariusze Given-When-Then, co pomoże w zrozumieniu oczekiwań w sposób bardziej formalny i jasny.",
+        "gherkin_scenarios": "1. \nGiven użytkownik znajduje się na stronie logowania\nWhen podaje poprawny login \"jan_kowalski\" i błędne hasło \"niepoprawne123\"\nThen oczekiwany jest komunikat \"Błędne hasło\"\n\n2. \nGiven użytkownik znajduje się na stronie logowania\nWhen podaje błędny login \"niepoprawny_login\" i błędne hasło \"niepoprawne123\"\nThen oczekiwany jest komunikat \"Błędny login lub hasło\"\n\n3. \nGiven użytkownik znajduje się na stronie logowania\nWhen zostawia pole hasła puste\nThen oczekiwany jest komunikat \"Pole hasła jest wymagane\""
+      },
+      {
+        "user_story": "Jako użytkownik chcę zresetować hasło, jeśli go zapomniałem.",
+        "java_code": "public void testPasswordReset() { loginPage.navigateTo(); page.click('#forgot-pass'); page.fill('#email', 'u@b.pl'); page.click('#reset-btn'); }",
+        "required_keywords": [
+          "@Test",
+          "navigateTo",
+          "click",
+          "fill"
+        ]
+      },
+      {
+        "user_story": "Jako admin chcę zablokować konto użytkownika po 3 błędnych próbach logowania.",
+        "java_code": "public void testAccountLockout() { for(int i=0; i<3; i++) { loginPage.fillCredentials('u@b.pl', 'x'); loginPage.clickLoginButton(); } Assert.assertTrue(loginPage.getErrorMessage().contains('blocked')); }",
+        "required_keywords": [
+          "@Test",
+          "fillCredentials",
+          "clickLoginButton",
+          "blocked"
+        ]
+      }
+    ],
+    "signature": {
+      "instructions": "Przetłumacz luźne przypadki testowe na ustrukturyzowany format behawioralny (BDD).",
+      "fields": [
+        {
+          "prefix": "Test Cases:",
+          "description": "Lista przypadków testowych"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Gherkin Scenarios:",
+          "description": "Scenariusze zapisane w formacie Given-When-Then"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "generator.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "gherkin_scenarios": "1. \nGiven użytkownik znajduje się na stronie logowania\nWhen podaje poprawny login \"jan_kowalski\" i błędne hasło \"niepoprawne123\"\nThen oczekiwany jest komunikat \"Błędne hasło\"\n\n2. \nGiven użytkownik znajduje się na stronie logowania\nWhen podaje błędny login \"niepoprawny_login\" i błędne hasło \"niepoprawne123\"\nThen oczekiwany jest komunikat \"Błędny login lub hasło\"\n\n3. \nGiven użytkownik znajduje się na stronie logowania\nWhen zostawia pole hasła puste\nThen oczekiwany jest komunikat \"Pole hasła jest wymagane\"",
+        "pom_context": "\n            // Plik: LoginPage.java\n            public class LoginPage {\n                private final Page page;\n                public LoginPage(Page page) { this.page = page; }\n\n                public void navigateTo() { page.navigate(\"/login\"); }\n                public void fillCredentials(String email, String password) {\n                    page.fill(\"#email-input\", email);\n                    page.fill(\"#password-input\", password);\n                }\n                public void clickLoginButton() { page.click(\"#login-submit\"); }\n                public String getErrorMessage() { return page.locator(\".alert-error\").textContent(); }\n            }\n            \n\n\n            // Plik: DashboardPage.java\n            public class DashboardPage {\n                private final Page page;\n                public DashboardPage(Page page) { this.page = page; }\n\n                public boolean isWelcomeHeaderVisible() { \n                    return page.isVisible(\"h1.welcome-header\"); \n                }\n            }\n            ",
+        "reasoning": "1. Pierwszy scenariusz testowy będzie wymagał nawigacji do strony logowania, wypełnienia pól loginu i hasła, kliknięcia przycisku logowania oraz sprawdzenia komunikatu błędu.\n2. Drugi scenariusz będzie podobny do pierwszego, zmienia się tylko wprowadzone dane.\n3. Trzeci scenariusz będzie polegał na nawigacji do strony logowania, pozostawieniu pola hasła pustego oraz sprawdzeniu komunikatu błędu.",
+        "java_code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class LoginTest extends TestBase {\n\n    @Test\n    public void testIncorrectPasswordErrorMessage() {\n        LoginPage loginPage = new LoginPage(page);\n        loginPage.navigateTo();\n\n        loginPage.fillCredentials(\"jan_kowalski\", \"niepoprawne123\");\n        loginPage.clickLoginButton();\n\n        assertEquals(\"Błędne hasło\", loginPage.getErrorMessage());\n    }\n\n    @Test\n    public void testIncorrectLoginErrorMessage() {\n        LoginPage loginPage = new LoginPage(page);\n        loginPage.navigateTo();\n\n        loginPage.fillCredentials(\"niepoprawny_login\", \"niepoprawne123\");\n        loginPage.clickLoginButton();\n\n        assertEquals(\"Błędny login lub hasło\", loginPage.getErrorMessage());\n    }\n\n    @Test\n    public void testEmptyPasswordErrorMessage() {\n        LoginPage loginPage = new LoginPage(page);\n        loginPage.navigateTo();\n\n        loginPage.fillCredentials(\"jan_kowalski\", \"\");\n        loginPage.clickLoginButton();\n\n        assertEquals(\"Pole hasła jest wymagane\", loginPage.getErrorMessage());\n    }\n}"
+      },
+      {
+        "user_story": "Jako admin chcę zablokować konto użytkownika po 3 błędnych próbach logowania.",
+        "java_code": "public void testAccountLockout() { for(int i=0; i<3; i++) { loginPage.fillCredentials('u@b.pl', 'x'); loginPage.clickLoginButton(); } Assert.assertTrue(loginPage.getErrorMessage().contains('blocked')); }",
+        "required_keywords": [
+          "@Test",
+          "fillCredentials",
+          "clickLoginButton",
+          "blocked"
+        ]
+      },
+      {
+        "user_story": "Jako użytkownik chcę zresetować hasło, jeśli go zapomniałem.",
+        "java_code": "public void testPasswordReset() { loginPage.navigateTo(); page.click('#forgot-pass'); page.fill('#email', 'u@b.pl'); page.click('#reset-btn'); }",
+        "required_keywords": [
+          "@Test",
+          "navigateTo",
+          "click",
+          "fill"
+        ]
+      }
+    ],
+    "signature": {
+      "instructions": "Generuj gotowy do uruchomienia kod testowy E2E w Java (Playwright + JUnit) na podstawie scenariuszy Gherkin i dostępnych metod Page Object Model.",
+      "fields": [
+        {
+          "prefix": "Gherkin Scenarios:",
+          "description": "Scenariusze testowe w formacie BDD (Given-When-Then)"
+        },
+        {
+          "prefix": "Pom Context:",
+          "description": "Pobrane z bazy wektorowej metody frameworka w Javie"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "Krok po kroku: jak zmapowano kroki Gherkin na pobrane metody Java"
+        },
+        {
+          "prefix": "Java Code:",
+          "description": "Czysty kod testu w Java korzystający z podanych klas POM"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.1.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+dspy-ai
+chromadb
+openai
+python-dotenv

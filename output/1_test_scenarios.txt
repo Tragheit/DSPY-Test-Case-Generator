@@ -1,0 +1,4 @@
+1. Dodanie produktu do koszyka poprzez kliknięcie przycisku 'Add to cart' - oczekiwane pojawienie się pop-upa 'Success'.
+2. Sprawdzenie aktywności przycisku 'Checkout' po dodaniu produktu - oczekiwane przekierowanie do strony płatności.
+3. Dodanie produktu do koszyka bez aktywacji przycisku 'Add to cart' - oczekiwane brak pojawienia się pop-upa.
+4. Kliknięcie przycisku 'Checkout' bez dodania produktu do koszyka - oczekiwane brak przekierowania do strony płatności.

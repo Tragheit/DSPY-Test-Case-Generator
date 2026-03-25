@@ -1,0 +1,4 @@
+1. Pierwszy scenariusz testowy będzie wymagał nawigacji użytkownika do strony produktu, kliknięcia przycisku dodania do koszyka i sprawdzenia pojawienia się pop-upa.
+2. Drugi scenariusz będzie sprawdzał przekierowanie użytkownika do strony płatności po kliknięciu przycisku 'Checkout'.
+3. Trzeci scenariusz sprawdzi zachowanie, gdy użytkownik nie kliknie przycisku 'Add to cart' przed dodaniem produktu do koszyka.
+4. Czwarty scenariusz sprawdzi brak przekierowania do strony płatności po kliknięciu 'Checkout' bez dodania produktu do koszyka.
